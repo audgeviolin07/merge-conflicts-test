@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+private-key.pem
+*.log
+.DS_Store
+coverage/
+.vscode/
+.idea/

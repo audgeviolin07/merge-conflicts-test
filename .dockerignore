@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+private-key.pem
+*.log
+.git
+.gitignore
+.DS_Store
+coverage
+.vscode
+.idea
+README.md
+Dockerfile
+.dockerignore
