@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY simple-package.json package.json
+RUN npm install --production
+
+# Copy bot and config
+COPY bot.js .
+COPY simple.env .env
+
+# Create placeholder for private key
+RUN touch private-key.pem
+
+EXPOSE 3000
+
+CMD ["npm", "start"]

@@ -1,39 +1,20 @@
 {
-  "name": "github-merge-conflict-bot",
+  "name": "simple-github-conflict-bot",
   "version": "1.0.0",
-  "description": "GitHub bot that automatically resolves merge conflicts using AI",
-  "main": "dist/index.js",
+  "description": "Simple GitHub bot that resolves merge conflicts with Anthropic AI",
+  "main": "bot.js",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsx watch src/index.ts",
-    "lint": "eslint src/**/*.ts",
-    "typecheck": "tsc --noEmit"
+    "start": "node bot.js",
+    "dev": "node bot.js"
   },
-  "keywords": [
-    "github",
-    "bot",
-    "merge-conflicts",
-    "ai"
-  ],
-  "author": "",
-  "license": "MIT",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.31.0",
     "@octokit/rest": "^21.0.2",
-    "@octokit/webhooks": "^13.3.0",
+    "@octokit/auth-app": "^8.0.2",
     "express": "^4.21.1",
-    "openai": "^4.73.0",
-    "dotenv": "^16.4.5",
-    "winston": "^3.17.0"
+    "dotenv": "^16.4.5"
   },
-  "devDependencies": {
-    "@types/express": "^5.0.0",
-    "@types/node": "^22.10.0",
-    "@typescript-eslint/eslint-plugin": "^8.18.0",
-    "@typescript-eslint/parser": "^8.18.0",
-    "eslint": "^9.17.0",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
-  }
+  "keywords": ["github", "bot", "merge-conflicts", "anthropic", "ai"],
+  "author": "",
+  "license": "MIT"
 }

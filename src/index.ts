@@ -12,7 +12,7 @@ async function startServer() {
 
     app.use(express.json());
     
-    app.get('/health', (req, res) => {
+    app.get('/health', (_, res) => {
       res.json({ status: 'healthy', timestamp: new Date().toISOString() });
     });
 
@@ -21,7 +21,8 @@ async function startServer() {
       
       if (!signature) {
         logger.warn('Webhook request without signature');
-        return res.status(401).json({ error: 'Missing signature' });
+        res.status(401).json({ error: 'Missing signature' });
+        return;
       }
 
       try {
@@ -33,7 +34,7 @@ async function startServer() {
       }
     });
 
-    app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
       logger.error('Unhandled error:', err);
       res.status(500).json({ error: 'Internal server error' });
     });

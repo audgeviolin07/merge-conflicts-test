@@ -1,5 +1,4 @@
 import { ConflictMarker, ConflictDetails } from '../types';
-import logger from '../utils/logger';
 
 export class ConflictDetector {
   private static readonly CONFLICT_START = '<<<<<<<';

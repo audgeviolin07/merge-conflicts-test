@@ -81,7 +81,7 @@ export class ConflictResolver {
       }
 
       if (resolvedFiles.length > 0) {
-        const commitMessage = await this.anthropic.generateCommitMessage(resolvedFiles);
+        await this.anthropic.generateCommitMessage(resolvedFiles);
         
         await this.github.createComment(
           owner,

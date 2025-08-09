@@ -144,6 +144,10 @@ Return only the optimized code.`;
     }
   }
 
+  getLanguage(fileName: string): string {
+    return this.detectLanguage(fileName);
+  }
+
   private buildApplyChangesPrompt(
     originalCode: string,
     suggestedChanges: string,
@@ -178,6 +182,7 @@ ${context}`;
     return response.trim();
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   private detectLanguage(fileName: string): string {
     const extension = fileName.split('.').pop()?.toLowerCase();
     
