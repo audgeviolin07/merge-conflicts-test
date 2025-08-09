@@ -1,11 +1,16 @@
-// Test file for conflict resolution demo
+// Test file for conflict resolution demo - Feature Branch Version
 function calculateSum(a, b) {
-    // This is the original implementation
+    // Enhanced implementation with validation
+    if (typeof a !== 'number' || typeof b !== 'number') {
+        throw new Error('Both parameters must be numbers');
+    }
     return a + b;
 }
 
 function greetUser(name) {
-    return "Hello, " + name + "!";
+    // More personalized greeting
+    const timeOfDay = new Date().getHours() < 12 ? 'morning' : 'afternoon';
+    return `Good ${timeOfDay}, ${name}! Welcome back!`;
 }
 
 function processData(data) {
